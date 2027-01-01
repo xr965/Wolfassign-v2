@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 830" fill="none">
+  <defs>
+    <radialGradient id="sky" cx="65%" cy="43%" r="55%">
+      <stop stop-color="#a99277"/><stop offset=".35" stop-color="#465671"/><stop offset=".68" stop-color="#192e48"/><stop offset="1" stop-color="#0a111d"/>
+    </radialGradient>
+    <linearGradient id="moon" x2=".25" y2="1"><stop stop-color="#fff2c6"/><stop offset=".48" stop-color="#ffda94"/><stop offset="1" stop-color="#e69955"/></linearGradient>
+    <linearGradient id="stone" x2=".26" y2="1"><stop stop-color="#263a51"/><stop offset=".5" stop-color="#101d2e"/><stop offset="1" stop-color="#0a111d"/></linearGradient>
+    <linearGradient id="fur" x2=".8" y2="1"><stop stop-color="#354961"/><stop offset=".6" stop-color="#17283c"/><stop offset="1" stop-color="#0a1422"/></linearGradient>
+    <linearGradient id="fade"><stop offset=".14" stop-color="#0a111d"/><stop offset=".38" stop-color="#0a111d" stop-opacity="0"/><stop offset=".85" stop-color="#0a111d" stop-opacity="0"/><stop offset="1" stop-color="#0a111d"/></linearGradient>
+    <clipPath id="disc"><circle cx="642" cy="322" r="208"/></clipPath>
+    <path id="pine" d="M0 0-12 35-5 31-21 57-9 52-28 81-14 75-36 106-16 99-39 126-4 115-4 147H4V116L38 126 16 98 35 106 14 75 28 81 9 52 20 57 6 30 12 35Z"/>
+    <g id="grove"><use href="#pine" transform="translate(0 53) scale(.63)"/><use href="#pine" transform="translate(28 15) scale(.92)"/><use href="#pine" transform="translate(64 60) scale(.62)"/><use href="#pine" transform="translate(86 0)"/><use href="#pine" transform="translate(121 47) scale(.7)"/><use href="#pine" transform="translate(141 74) scale(.5)"/></g>
+    <path id="star" d="M0-7 1.4-1.4 7 0 1.4 1.4 0 7-1.4 1.4-7 0-1.4-1.4Z"/>
+    <pattern id="dust" width="176" height="173" patternUnits="userSpaceOnUse">
+      <g fill="#ffedcc"><circle cx="55" cy="88" r="1"/><circle cx="36" cy="29" r=".8"/><circle cx="128" cy="108" r="1.25"/><circle cx="84" cy="146" r=".7"/><circle cx="96" cy="61" r="1.1"/><circle cx="144" cy="22" r=".65"/><circle cx="170" cy="167" r=".9"/><circle cx="155" cy="126" r=".6"/><circle cx="9" cy="98" r=".85"/><circle cx="163" cy="43" r=".6"/></g>
+    </pattern>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="3" stitchTiles="stitch"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1000v830H0z"/>
+  <path fill="url(#dust)" opacity=".56" d="M160 72h799v420H160z"/>
+  <g fill="#ffe2a7"><use href="#star" x="398" y="215"/><use href="#star" x="507" y="107"/><use href="#star" x="879" y="275"/><use href="#star" transform="translate(832 159) scale(.6)"/><use href="#star" transform="translate(335 328) scale(.65)"/></g>
+  <g stroke="#ffdc9b"><circle cx="642" cy="322" r="225" opacity=".29"/><circle cx="642" cy="322" r="232" stroke-dasharray="1 10" opacity=".65"/><path opacity=".7" d="m623 97 19-1 19 1M642 81v31"/><path fill="#ffe4b1" d="m642 88 4 8-4 8-4-8Z"/></g>
+  <circle cx="642" cy="322" r="208" fill="url(#moon)"/>
+  <g clip-path="url(#disc)">
+    <g fill="#e9ad68" opacity=".25"><path d="m479 211 34-37 42 9 18 39 42 23-10 24-33 4-13 31-74 28-16-43-31-6 23-48Z"/><path d="m676 112 54 42-19 13 35 34 9 34-25 29 42 13 29-23 54 50 8-186Z"/><circle cx="602" cy="190" r="17"/><circle cx="621" cy="214" r="7"/><circle cx="486" cy="353" r="24"/><circle cx="781" cy="321" r="37"/></g>
+    <path d="M400 130h500v410H400z" opacity=".14" filter="url(#grain)"/>
+    <path fill="#fff1c1" opacity=".51" d="m698 237 41-4 38 3 53-6 81 10-132 3zm-277 85 43-9 36 3 52-3 41 8-105 5z"/>
+  </g>
+  <g fill="#ffdeaf" opacity=".28"><path d="M219 274l134-7 36 2 57-5 55 7-74 5zm504 78 98-6 37 1 43-5 72 10-116 3zM335 368l111-8 93 6-175 6z"/></g>
+  <path fill="#646779" d="m170 563 96-101 36 13 68-60 35 18 70-59 80 61 45-24 79 61 115-79 42 25 37-29 121 92v195H160Z"/>
+  <path fill="#b6a28e" d="m395 442 80-68 80 61-44-16-39-31-25 32 8-18zm318 8 81-57 42 25-25-6-20-11-30 34 3-14zm123-32 37-29 63 48-36-15-28-24Z"/>
+  <path fill="#374c66" d="m154 525 104-41 46 16 51-29 37 25 52-48 45 42 61-32 75 46 77-45 53 9 58-34 100 30 87-43v254H154Z"/>
+  <path fill="#263c55" d="M161 450q168 18 297 100l125-23 132 31 285-103v282H153Z"/>
+  <g fill="#263c55"><use href="#grove" transform="translate(285 430) scale(.7)"/><use href="#grove" transform="translate(385 471) scale(.57)"/><use href="#grove" transform="translate(467 489) scale(.46)"/><use href="#grove" transform="translate(743 451) scale(.63)"/><use href="#grove" transform="translate(837 396) scale(.78)"/></g>
+  <path fill="#182c43" d="m133 468 209 96 125 39 99-5 116 25 69 17 111-63 125-57v240H133Z"/>
+  <g fill="#182c43"><use href="#grove" transform="translate(183 356) scale(1.58)"/><use href="#grove" transform="translate(350 489) scale(.84)"/><use href="#grove" transform="translate(450 536) scale(.6)"/><use href="#grove" transform="translate(796 485) scale(.95)"/><use href="#grove" transform="translate(877 360) scale(1.47)"/></g>
+  <!-- Ridge and howling wolf -->
+  <path fill="#0a1422" d="m230 731 167-46 67-34 19-29 55-8 37-25 95 8 66-8 44 17 33 49 67 21 71 46 49 9v99H230Z"/>
+  <path fill="url(#stone)" d="m469 650 19-26 51-7 37-23 68 7 88-9 39 15-63 12-40 43-16-27-49 6-57 66 26-66Z"/>
+  <path fill="#dfb67f" opacity=".75" d="m482 624 57-10 36-25 91 8 69-8 35 14-40-8-75 9-76-8-34 23Z"/>
+  <path fill="#111e30" d="m531 274 12 3 25 20 30 3 23 14 31-8-14 20 20-6-8 20 24 20-10 1 23 28-10-1 24 39 34 18q38 4 58 36l28 34q30 33 31 63l10 23-9-4 1 19-10-4-7 11q-38-24-47-59l-13-33-14 21-5 20 3 24-9 5h-32q-5-11 13-16l-2-29-13-26-23 24-12 32-7 12h-32q-7-11 13-15l13-34 5-33-45-9L621 542 621 584 624 601H589Q588 590 604 586L602 547 596 502 585 539 579 581 580 598H544Q543 586 558 582L562 533 563 489 556 463 552 471 550 432 542 442 557 394 547 399 571 353 564 338 537 319 529 306 572 319 543 300 531 282Z"/>
+  <path fill="url(#fur)" d="m532 275 36 24 32 5 21 13 25-8-22 26 26-8-22 18 43 37-29-7 31 33-23-7 37 35 48 20 29 21-67-8-47-26 10 23-29-14 3 32-33 55-5-48-13 29 1-53-12-26 6 2-3-28 26-51-14 6-12-35-29-11-13-10 41 10-4-11-28-12Z"/>
+  <path fill="#42546a" d="m537 279 31 20 31 5 21 12-31-5-11 2-28-15zm23 43 31 6 14 22-16 17 3-14-16-24zm35 45-19 53 21-22-10 32 39-59-21 13 13-25zm-12 78 11 40-3 36-12-58zm44-12 11 45-17 31 6-39-12 5zm58 8 14 4 46 21-25-4 21 10-48-13Z"/>
+  <path fill="#0b1727" d="m630 335 18-11-6 15-20 14zm-43-23 13 1 4 6-14 1zm40 58 15-5-20 42 5-26-29 29zm13 90 12 30 49 12 28-20-23 37-69-10-17 22zm105 11 38 11 20 35-29-19 17 32-24-8-4 24-13-22z"/>
+  <path fill="#ffdd9f" d="m590 313 10 3-8 1zM534 277l31 18 34 5 21 12 33-7-20 6-14 4-24-12-30-5zM529 306 573 319 581 334 571 322Z M571 353 547 399 554 393 561 381Z"/>
+  <path fill="#0a1422" d="m530 272 12 2 5 5-8 9-10-7z"/>
+  <g fill="#0c192a"><use href="#grove" transform="translate(186 414) scale(2.05)"/><use href="#grove" transform="translate(340 564) scale(1.02)"/><use href="#grove" transform="translate(877 467) scale(1.8)"/></g>
+  <path fill="#0a111d" d="M0 662q241-7 401 53l92-21 68 43 147-44 154 17 138-55v175H0Z"/>
+  <path fill="url(#fade)" d="M0 0h1000v830H0z"/>
+</svg>

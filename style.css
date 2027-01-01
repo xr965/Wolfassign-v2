@@ -1,0 +1,1380 @@
+:root {
+  --bg: #0b0d11;
+  --panel: #141821;
+  --panel2: #1b2130;
+  --line: #262d3d;
+  --txt: #e9edf3;
+  --dim: #8b95a7;
+  --on: #34d399;
+  --off: #5b6472;
+  --accent: #f5c451;
+  --danger: #f87171;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+/* 有些块用 display:flex 排版，会把 [hidden] 的默认 display:none 顶掉 */
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--txt);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ---------- 顶栏 ---------- */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background: rgba(11, 13, 17, 0.86);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.phase { color: var(--dim); letter-spacing: 0.02em; }
+.phase b { color: var(--txt); }
+
+.net {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.net::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--off);
+}
+.net.on::before { background: var(--on); box-shadow: 0 0 8px rgba(52, 211, 153, 0.7); }
+.net.wait::before { background: var(--accent); animation: blink 1.1s infinite; }
+
+@keyframes blink { 50% { opacity: 0.25; } }
+
+/* ---------- 布局 ---------- */
+
+main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+.roomline {
+  color: var(--dim);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  margin-bottom: 22px;
+}
+.roomline b {
+  color: var(--accent);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 17px;
+  letter-spacing: 0.18em;
+  margin-left: 6px;
+}
+
+.label {
+  display: block;
+  color: var(--dim);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  margin: 20px 0 8px;
+}
+
+.input {
+  width: 100%;
+  padding: 13px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--txt);
+  font-size: 17px;
+  outline: none;
+}
+.input:focus { border-color: var(--accent); }
+.input::placeholder { color: #4c5566; }
+
+/* ---------- 座位 ---------- */
+
+.seats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.seat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 68px;
+  padding: 8px 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: border-color 0.15s, background 0.15s, transform 0.08s;
+}
+
+button.seat { color: inherit; font: inherit; cursor: pointer; }
+.seat b {
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.seat .nick {
+  max-width: 100%;
+  font-size: 11px;
+  color: var(--dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.seat.free { border-style: dashed; border-color: #2f3849; }
+.seat.free b { color: #4c5566; }
+.seat.on { border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.07); }
+.seat.on b { color: var(--txt); }
+.seat.on .nick { color: #9fe8c8; }
+.seat.off { opacity: 0.55; }
+.seat.off .nick::after { content: " · 离线"; color: var(--off); }
+
+.seat .dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: transparent;
+}
+.seat.on .dot { background: var(--on); }
+.seat.off .dot { background: var(--off); }
+
+.seat.sel {
+  border-color: var(--accent);
+  border-style: solid;
+  background: rgba(245, 196, 81, 0.12);
+  transform: scale(0.97);
+}
+.seat.mine { outline: 1px solid var(--accent); outline-offset: -1px; }
+
+/* ---------- 按钮 ---------- */
+
+.btn {
+  width: 100%;
+  margin-top: 24px;
+  padding: 15px;
+  background: var(--accent);
+  border: none;
+  border-radius: 14px;
+  color: #201a08;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.08s;
+}
+.btn:active { transform: scale(0.985); }
+.btn:disabled { opacity: 0.35; }
+.btn.ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--dim);
+  font-weight: 500;
+}
+
+.err {
+  min-height: 20px;
+  margin-top: 12px;
+  color: var(--danger);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- 已加入 ---------- */
+
+.seatbig {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 104px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.seatlabel {
+  text-align: center;
+  color: var(--dim);
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  margin-top: 6px;
+}
+.mynick {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+  margin-top: 22px;
+}
+.status {
+  text-align: center;
+  color: var(--dim);
+  font-size: 14px;
+  margin-top: 8px;
+}
+.meta {
+  text-align: center;
+  color: #5b6472;
+  font-size: 12px;
+  margin-top: 28px;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- 当前环节 ---------- */
+
+/* 整桌同一条：第几夜/第几天、现在轮到谁。不写死因，不带座位归属。 */
+.stagebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border: 1px solid #2a3446;
+  border-radius: 12px;
+  background: #12161f;
+  font-size: 13px;
+}
+.stagebar[hidden] { display: none; }
+.stagebar .stagedot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dim);
+}
+.stagebar b { color: var(--txt); font-weight: 600; }
+.stagebar span { color: var(--dim); font-size: 12px; }
+.stagebar span[hidden] { display: none; }
+/* 跟操作者同一只表：等某人夜里行动时，倒计时贴着标题跳。 */
+.stagebar .stageleft {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(245, 196, 81, 0.14);
+  color: var(--accent);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-night { border-color: #2b3352; background: #10131d; }
+.stage-night .stagedot { background: #8b9cff; }
+.stage-speech .stagedot { background: var(--accent); }
+.stage-vote .stagedot { background: var(--on); }
+.stage-pk .stagedot { background: #f97316; }
+.stage-lastword .stagedot { background: #c084fc; }
+.stage-badge .stagedot { background: #e8c25a; }
+.stage-over .stagedot { background: #c2706c; }
+.stage-pause .stagedot { background: #f59e0b; }
+
+/* ---------- 主机页 ---------- */
+
+body[data-page="host"] main { max-width: 900px; }
+
+.hostgrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 780px) {
+  .hostgrid { grid-template-columns: 320px 1fr; align-items: start; }
+  body[data-page="host"] .seats { grid-template-columns: repeat(4, 1fr); }
+}
+
+.qrcard, .seatcard {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.qr {
+  display: block;
+  width: 100%;
+  max-width: 288px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: #fff;
+  padding: 8px;
+}
+
+.url {
+  margin-top: 12px;
+  text-align: center;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--dim);
+  word-break: break-all;
+}
+
+.cardtitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--dim);
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+
+.pill {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--txt);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.roomtag b {
+  color: var(--accent);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: 0.18em;
+  margin-left: 4px;
+}
+
+.hint {
+  margin-top: 18px;
+  color: #5b6472;
+  font-size: 12px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* ---------- 主机：开局设置 ---------- */
+
+.opscard {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.boards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 16px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--txt);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.board b { font-size: 14px; font-weight: 600; }
+.board span { font-size: 11px; color: var(--dim); }
+.board.sel { border-color: var(--accent); background: rgba(245, 196, 81, 0.1); }
+.board:disabled { opacity: 0.5; cursor: default; }
+
+/* 开局/重置一行（主机页专用；玩家页的“我的操作”另有 .opsrow 网格） */
+.startrow { display: flex; gap: 10px; }
+.startrow .btn { margin-top: 4px; }
+.startrow .btn.ghost { flex: 0 0 40%; }
+
+.warn {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  color: #c98a8a;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ---------- 身份卡 ---------- */
+
+.rolecard {
+  max-width: 340px;
+  margin: 26px auto 0;
+  padding: 20px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  text-align: center;
+}
+
+.roletop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.rolename {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.camp {
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.c-wolf { color: #f87171; border-color: rgba(248, 113, 113, 0.45); }
+.c-god { color: var(--accent); border-color: rgba(245, 196, 81, 0.45); }
+.c-villager { color: var(--dim); }
+
+.roledesc {
+  margin-top: 14px;
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: left;
+}
+
+/* 发牌后默认盖住身份：确认旁边没人，本人点「查看身份」才展开。 */
+.rolecard.masked .roletop {
+  opacity: 0.5;
+  letter-spacing: 0.04em;
+}
+
+.rolecard.masked .rolename {
+  font-size: 22px;
+  letter-spacing: 0.04em;
+}
+
+.roletoggle {
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* ---------- 技能说明 ---------- */
+
+.guide {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(4, 6, 12, 0.78);
+  backdrop-filter: blur(3px);
+}
+
+.guide[hidden] {
+  display: none;
+}
+
+/* 弹层开着的时候别让后面的页面跟着滚 */
+body.guide-open {
+  overflow: hidden;
+}
+
+.guidebox {
+  width: 100%;
+  max-width: 420px;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.guidescroll {
+  padding: 20px 18px 6px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.guidehead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.guidehead b {
+  font-size: 26px;
+  letter-spacing: 0.08em;
+}
+
+.guidemeta {
+  margin-top: 6px;
+  text-align: center;
+  color: var(--dim);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.guidedesc {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--txt);
+}
+
+.guidemt {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.guideskills {
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.gskill {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+}
+
+.gshead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gshead b {
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+
+.gstag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.gstag.day {
+  color: var(--accent);
+  border-color: rgba(245, 196, 81, 0.45);
+}
+
+.gstag.active {
+  color: #93c5fd;
+  border-color: rgba(147, 197, 253, 0.4);
+}
+
+.gswhen {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--dim);
+  letter-spacing: 0.03em;
+}
+
+.gsdesc {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--txt);
+}
+
+.guideclose {
+  margin: 10px 18px 16px;
+}
+
+.seat .role {
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: 0.02em;
+  margin-top: 1px;
+}
+.seat .role.c-wolf { color: #f87171; }
+.seat .role.c-god { color: var(--accent); }
+.seat .role.c-villager { color: var(--dim); }
+
+/* ---------- 白天的主动技能 ---------- */
+
+.dayacts {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.dayact {
+  flex: 1;
+  padding: 13px 12px;
+  border: 1px solid rgba(255, 92, 92, 0.45);
+  border-radius: 12px;
+  background: rgba(255, 92, 92, 0.1);
+  color: #ff8f8f;
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dayact:active { background: rgba(255, 92, 92, 0.22); }
+
+/* ---------- 轮到你选人 ---------- */
+
+.ask {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid rgba(245, 196, 81, 0.35);
+  border-radius: 16px;
+  background: rgba(245, 196, 81, 0.06);
+}
+
+.askhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--accent);
+}
+
+.askleft {
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+  font-weight: 500;
+}
+
+.asknote {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(245, 196, 81, 0.1);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.asknote.bad {
+  background: rgba(255, 92, 92, 0.1);
+  color: #ff8b8b;
+}
+
+.askgrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 14px 0 12px;
+}
+
+.askseat {
+  padding: 12px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #14171d;
+  color: #e8ebf0;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.askseat.sel {
+  border-color: var(--accent);
+  background: rgba(245, 196, 81, 0.16);
+  color: var(--accent);
+}
+
+.askrow { display: flex; gap: 10px; }
+.askrow .btn { flex: 1; }
+
+/* ---------- 局内信息 ---------- */
+
+.board {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.boardrow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--dim);
+  padding: 3px 0;
+}
+
+.boardrow b { color: #e8ebf0; font-weight: 600; text-align: right; }
+
+.winline {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+/* ---------- 主机钟表 ---------- */
+
+.hostclock {
+  margin-bottom: 16px;
+  padding: 16px 18px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+  overflow: hidden;
+}
+
+.hc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hc-kicker {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--dim);
+}
+
+.hc-pause {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f59e0b;
+}
+
+.hc-label {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--txt);
+}
+
+.hc-time {
+  margin-top: 2px;
+  font-size: 54px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.hc-detail {
+  margin-top: 4px;
+  min-height: 20px;
+  font-size: 13px;
+  color: var(--dim);
+}
+
+.hostclock[data-key="night"] .hc-time { color: #8b9cff; }
+.hostclock[data-key="speech"] .hc-time { color: var(--accent); }
+.hostclock[data-key="vote"] .hc-time { color: var(--on); }
+.hostclock[data-key="pk"] .hc-time { color: #f97316; }
+.hostclock[data-key="lastword"] .hc-time { color: #c084fc; }
+.hostclock[data-key="badge"] .hc-time { color: #e8c25a; }
+.hostclock[data-key="pause"] .hc-time { color: #f59e0b; }
+.hostclock[data-key="over"] .hc-time { color: var(--dim); }
+.hostclock.paused { border-color: rgba(245, 158, 11, 0.45); }
+
+/* ---------- 主机推进 ---------- */
+
+.flowcard {
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid rgba(245, 196, 81, 0.28);
+  border-radius: 16px;
+  background: rgba(245, 196, 81, 0.05);
+}
+
+.turn {
+  margin: 12px 0 8px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #e8ebf0;
+}
+
+/* 「N 秒后自动天黑」——到点服务器自己开夜，没人需要点 */
+.autonight {
+  margin: 10px 0 4px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: rgba(245, 196, 81, 0.08);
+  border: 1px solid rgba(245, 196, 81, 0.22);
+  color: var(--gold, #f5c451);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.deadrow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--dim);
+  margin-bottom: 12px;
+}
+
+.deadrow b { color: #e8ebf0; font-weight: 600; }
+
+.seat.dead {
+  opacity: 0.5;
+  border-style: dashed;
+}
+.seat.dead b,
+.seat.dead .nick { text-decoration: line-through; }
+.seat.dead .role { opacity: 0.55; }
+
+.seat.clickable { cursor: pointer; }
+.seat.clickable:hover { border-color: var(--accent); }
+
+/* 主机踢人：座位左上角的小叉。只在开局前、一局结束后由 renderSeats(…, canKick) 渲染，
+   局中没有这个入口（服务端也会拒），免得座位和引擎里的结算对不上。 */
+.seat .kick {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid #343c4e;
+  background: rgba(18, 22, 31, 0.92);
+  color: #8b95a7;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+.seat .kick:hover {
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.65);
+  background: rgba(248, 113, 113, 0.16);
+}
+
+/* ---------- 座位上的填写标记 ---------- */
+
+.seat .tag {
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+.seat .tag.ok { color: var(--on); }
+.seat .tag.wait { color: #6b7486; }
+
+/* ---------- 主机：身份构成 ---------- */
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.preset {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px 14px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--txt);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.preset b { font-size: 13px; font-weight: 600; }
+.preset span { font-size: 11px; color: var(--dim); }
+.preset:active { border-color: var(--accent); }
+.preset:disabled { opacity: 0.45; }
+
+/* ---------- 发牌方式（两个入口） ---------- */
+
+.dealmodes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.dealopt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--txt);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dealopt b { font-size: 14px; font-weight: 600; }
+.dealopt span { font-size: 11px; line-height: 1.4; color: var(--dim); }
+.dealopt.on {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.dealopt.on b { color: var(--accent); }
+.dealopt:disabled { opacity: 0.55; cursor: default; }
+
+/* 玩家页：系统随机发牌时，开局前不用填身份。 */
+.dealnote {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 12px 0;
+  padding: 10px 12px;
+  background: #12151f;
+  border: 1px solid #33395a;
+  border-radius: 12px;
+}
+.dealnote b { font-size: 13px; font-weight: 600; color: var(--accent); }
+.dealnote span { font-size: 12px; line-height: 1.45; color: var(--dim); }
+
+@media (max-width: 520px) {
+  .dealmodes { grid-template-columns: 1fr; }
+}
+
+.complist {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.comprow {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  opacity: 0.6;
+}
+.comprow.on { opacity: 1; border-color: #33405a; }
+
+.compname {
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compnum {
+  min-width: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+}
+
+.step {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #10141b;
+  color: var(--txt);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.step:active:not(:disabled) { border-color: var(--accent); }
+.step:disabled { opacity: 0.3; cursor: default; }
+
+.comptotal {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--dim);
+}
+.comptotal b {
+  color: var(--accent);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.compsub { margin-left: auto; font-size: 12px; }
+
+/* ---------- 主机：身份总表 ---------- */
+
+.revealcard {
+  margin-top: 18px;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.revealrow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.revealrow .btn { margin-top: 0; }
+
+#revealBtn.holding {
+  border-color: rgba(248, 113, 113, 0.7);
+  color: var(--danger);
+}
+
+select.sel {
+  flex: 0 0 auto;
+  padding: 12px 10px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--txt);
+  font: inherit;
+  font-size: 14px;
+}
+
+.revealmask {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(3px);
+}
+
+.revealbox {
+  width: 100%;
+  max-width: 520px;
+  max-height: 86dvh;
+  display: flex;
+  flex-direction: column;
+  background: #10131a;
+  border: 1px solid #37404f;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.revealhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--dim);
+}
+.revealhead b {
+  color: var(--danger);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.reveallist {
+  overflow-y: auto;
+  padding: 6px 8px 10px;
+}
+
+.revealrow2 {
+  display: grid;
+  grid-template-columns: 46px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 8px;
+  border-bottom: 1px solid #1a202b;
+  font-size: 14px;
+}
+.revealrow2:last-child { border-bottom: none; }
+.revealrow2 b { font-variant-numeric: tabular-nums; color: var(--dim); font-weight: 600; }
+.revealrow2 .rn { color: #dfe5ee; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.revealrow2 em { font-style: normal; font-weight: 700; }
+
+/* ---------- 玩家：自填身份 ---------- */
+
+.claim {
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.claimhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.claimsub { font-size: 12px; font-weight: 400; color: var(--dim); }
+
+.claimgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 14px 0 4px;
+}
+
+.claimitem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 4px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--txt);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.claimitem b { font-size: 15px; font-weight: 600; }
+.claimitem span { font-size: 11px; color: var(--dim); }
+.claimitem.sel {
+  border-color: var(--accent);
+  background: rgba(245, 196, 81, 0.12);
+}
+.claimitem.full { opacity: 0.35; cursor: default; }
+.claimitem.sel b { color: var(--accent); }
+
+.claimrow {
+  display: flex;
+  gap: 10px;
+}
+.claimrow .btn { flex: 1; margin-top: 12px; }
+
+/* ---------- 白天：发言 / 投票 / 遗言 ---------- */
+
+.daypanel {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.dayhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.dayleft {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.daybody {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.voteseat {
+  flex: 1 1 30%;
+  min-width: 96px;
+  padding: 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--fg);
+  font-size: 14px;
+  cursor: pointer;
+}
+.voteseat.sel {
+  border-color: var(--accent);
+  background: rgba(245, 196, 81, 0.14);
+  color: var(--accent);
+}
+
+.dayrow {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.dayrow .btn { flex: 1; }
+
+.daynote {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--dim);
+  line-height: 1.6;
+}
+
+.dayops {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.dayturn {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.tally {
+  font-size: 13px;
+  color: var(--dim);
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 不可点的按钮要看得出来 */
+button:disabled { opacity: .38; cursor: not-allowed; }
+button:disabled:hover { border-color: inherit; }
+
+/* 局终复盘 */
+.review { margin-top: 14px; padding: 14px; border: 1px solid #2a2a33; border-radius: 12px; background: #14141a; }
+.reviewhead { font-weight: 600; margin-bottom: 10px; color: #ddd; }
+.reviewtable { display: flex; flex-direction: column; gap: 6px; }
+.reviewrow { display: grid; grid-template-columns: 64px 1fr auto auto; gap: 10px; align-items: center; font-size: 14px; }
+.reviewrow b { color: #9aa; font-variant-numeric: tabular-nums; }
+.reviewrow .rname { color: #ddd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reviewrow em { font-style: normal; font-size: 13px; padding: 1px 7px; border-radius: 6px; }
+.reviewrow .rdeath { color: #888; font-size: 12px; white-space: nowrap; }
+.reviewlog { margin-top: 10px; font-size: 12px; color: #999; line-height: 1.7; word-break: break-all; }
+.c-third { background: rgba(190, 120, 255, .14); color: #c79bff; }
+.badge { color: #e8c25a; }
+
+/* 暂停键放在顶栏里：顶栏本来就 sticky，随时按得到，又不会盖住下面的“确定 / 放弃”。 */
+.pausebar { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: 12px; color: var(--dim); }
+.pausebar[hidden] { display: none; }
+.pausebar .btn, .pausebar .btn.tiny { padding: 4px 12px; font-size: 12px; border-radius: 999px; }
+.pausebar #pauseText { display: none; }
+.pausebar.paused #pauseText { display: inline-block; max-width: 30vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar > .phase { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar > .net { flex: none; }
+.btn.tiny { padding: 6px 14px; font-size: 13px; }
+@media (max-width: 560px) { .pausebar.paused #pauseText { display: none; } }
+
+/* 恐惧提示：夜里的常驻横幅，锁屏回来还在 */
+.noticebar { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.noticeitem { padding: 9px 12px; border-radius: 10px; font-size: 13px; line-height: 1.45; border: 1px solid #4a3a1a; background: rgba(245, 196, 81, .12); color: #f5d68a; }
+.noticeitem.stop { border-color: #5a2626; background: rgba(248, 113, 113, .14); color: #ffb4b4; }
+/* 出局提示：只讲技能能不能发动，不讲死因，所以给它一套中性配色 */
+.noticeitem.gun { border-color: #4a3a1a; background: rgba(245, 196, 81, .18); color: #ffe4a3; }
+.noticeitem.out { border-color: #3a3a44; background: rgba(148, 163, 184, .12); color: #cbd5e1; }
+
+/* 我的操作：数据只发给本人，主机和别的玩家拿不到 */
+.myops { margin-top: 14px; padding: 14px; border: 1px solid #2a2a33; border-radius: 12px; background: #14141a; }
+.opshead { display: flex; align-items: center; justify-content: space-between; font-weight: 600; margin-bottom: 10px; color: #ddd; }
+.opsbody { display: flex; flex-direction: column; gap: 6px; }
+.opsrow { display: grid; grid-template-columns: 58px auto 1fr; gap: 8px; align-items: baseline; font-size: 13px; }
+.opsrow .opswhen { color: #8b95a7; font-variant-numeric: tabular-nums; }
+.opsrow b { color: #e9edf3; font-weight: 600; white-space: nowrap; }
+.opsrow .opswhat { color: #9aa4b6; overflow-wrap: anywhere; }
+.opsresult { margin-top: 4px; padding-top: 8px; border-top: 1px dashed #2f3542; font-size: 13px; font-weight: 600; color: #f5c451; }
+
+/* 对局进程 = 公开结果：只写"第几夜/第几天谁出局"这类人人可见的事，不含死因。 */
+.timeline { margin-top: 14px; padding: 14px; border: 1px solid #26313f; border-radius: 12px; background: #12161f; }
+.tlhead { display: flex; align-items: center; justify-content: space-between; font-weight: 600; margin-bottom: 10px; color: #ddd; }
+.tlbody { display: flex; flex-direction: column; gap: 10px; }
+.tlgroup { display: flex; flex-direction: column; gap: 4px; }
+.tlwhen { font-size: 11px; letter-spacing: .04em; color: #7f8a9c; }
+.tlrow { position: relative; padding-left: 12px; font-size: 13px; color: #9aa4b6; overflow-wrap: anywhere; }
+.tlrow::before { content: ""; position: absolute; left: 2px; top: .55em; width: 4px; height: 4px; border-radius: 50%; background: #4a5468; }
+.tlrow.death { color: #e3b0ae; }
+.tlrow.death::before { background: #c2706c; }
+.tlrow.blow { color: #f0cd87; }
+.tlrow.blow::before { background: #f5c451; }
+.tlrow.peace { color: #8fd8b4; }
+.tlrow.peace::before { background: #34d399; }
+.tlrow.sheriff { color: #e8c25a; }
+.tlrow.sheriff::before { background: #e8c25a; }
+.hostlog { border-color: #3a3324; background: #17140e; }
+.tlrow.op { color: #c9d1e3; }
+.tlrow.vote { color: #9fb3d1; }
+.tlrow.tally { color: #8f9aab; font-size: 12px; }
+.tlrow.muted { color: #657083; font-style: italic; }
+.tlrow.op::before { background: #7c8db0; }
+.tlrow.vote::before { background: #6f8fbf; }
+.tlrow.tally::before { background: #56627a; }
+.reviewfile { display: inline-block; margin-top: 10px; font-size: 13px; color: #f5c451; text-decoration: none; }
+.reviewfile:hover { text-decoration: underline; }
+
+/* 开局时长设置（只有主机页有）*/
+.timers { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; font-size: 13px; color: #9aa4b6; }
+.timers label { display: inline-flex; align-items: center; gap: 6px; }
+.timers input { width: 72px; padding: 6px 8px; border: 1px solid #33333d; border-radius: 8px; background: #101014; color: #e9edf3; font: inherit; text-align: center; }
+.timers input:focus { outline: none; border-color: #6b7cff; }
+.timers .btn { padding: 6px 12px; }
+
+/* 法官语音 / 夜间背景音开关（只有主机页挂 audio.js）*/
+.audio-dock {
+  position: fixed; right: 16px; bottom: 16px; z-index: 60;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+}
+.audio-toggle {
+  padding: 8px 14px; border: 1px solid #33333d; border-radius: 999px;
+  background: rgba(16,16,20,.92); color: #e9edf3; font: inherit; font-size: 13px;
+  cursor: pointer; backdrop-filter: blur(6px);
+}
+.audio-toggle:hover { border-color: #6b7cff; }
+.audio-toggle[data-off] { opacity: .58; }
+.audio-hint {
+  position: fixed; right: 16px; bottom: 104px; z-index: 60;
+  padding: 8px 12px; border: 1px solid #6b7cff; border-radius: 10px;
+  background: rgba(28,32,48,.96); color: #cfd6ff; font-size: 13px; cursor: pointer;
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d11">
+<title>狼人杀 · 加入房间</title>
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./table.css">
+</head>
+<body data-page="player">
+
+<header class="bar">
+  <a class="brand" href="./" aria-label="返回首页"><img src="./mark.svg" alt=""><span>Wolfassign</span></a>
+  <div class="phase" id="phase">等待开局</div>
+  <div class="pausebar" id="pauseBar" hidden>
+    <span id="pauseText">—</span>
+    <button id="pauseBtn" class="btn tiny">暂停</button>
+  </div>
+  <div class="net wait" id="net">连接中</div>
+</header>
+<div id="connection" role="status"><span id="statusText">正在连接…</span> <a href="./">返回首页</a></div>
+
+<main id="joinView">
+  <div class="roomline">房间<b id="code">····</b></div>
+
+  <label class="label" for="nick">你的名字</label>
+  <input id="nick" class="input" maxlength="8" placeholder="随便起一个" autocomplete="off" autocapitalize="off" spellcheck="false">
+
+  <div class="label">选个座位</div>
+  <div class="seats" id="seatGrid"></div>
+
+  <div class="err" id="err"></div>
+  <button id="joinBtn" class="btn" disabled>选一个空位</button>
+</main>
+
+<main id="joinedView" hidden>
+  <div class="stagebar" id="stageBar" hidden>
+    <i class="stagedot"></i>
+    <b id="stageLabel">—</b>
+    <span class="stageleft" id="stageLeft" hidden>—</span>
+    <span id="stageDetail"></span>
+  </div>
+
+  <div class="noticebar" id="noticeBar" hidden></div>
+
+  <div class="seatbig" id="mySeat">–</div>
+  <div class="seatlabel">号座位</div>
+
+  <div class="rolecard" id="roleCard" hidden>
+    <div class="roletop">
+      <span class="rolename" id="roleName">—</span>
+      <span class="camp" id="roleCamp">—</span>
+    </div>
+    <div class="roledesc" id="roleDesc"></div>
+    <button id="roleToggle" class="btn ghost roletoggle" type="button" hidden>查看身份</button>
+    <button id="roleGuide" class="btn ghost roletoggle" type="button" hidden>技能说明</button>
+  </div>
+
+  <div class="mynick" id="myNick">—</div>
+  <div class="status" id="myStatus">已加入，等主机配身份</div>
+  <div class="autonight" id="autoNight" hidden>—</div>
+  <div class="meta" id="onlineCount">在线 0 / 0</div>
+
+  <section class="dealnote" id="dealNote" hidden>
+    <b>系统随机发牌</b>
+    <span>这一局不用填身份，开局后点身份牌上的「查看身份」。</span>
+  </section>
+
+  <section class="claim" id="claimPanel" hidden>
+    <div class="claimhead">
+      <span>你抽到什么身份？</span>
+      <span class="claimsub" id="claimSub">按卡牌如实点</span>
+    </div>
+    <div class="claimgrid" id="claimGrid"></div>
+    <div class="claimrow">
+      <button id="claimBtn" class="btn" disabled>确定</button>
+      <button id="claimClear" class="btn ghost" hidden>撤销</button>
+    </div>
+    <div class="err" id="claimErr"></div>
+  </section>
+
+  <div class="dayacts" id="dayActs" hidden></div>
+
+  <section class="daypanel" id="dayPanel" hidden>
+    <div class="dayhead">
+      <span id="dayTitle">白天</span>
+      <span class="dayleft" id="dayLeft"></span>
+    </div>
+    <div class="daybody" id="dayBody"></div>
+    <div class="dayrow">
+      <button id="speechDone" class="btn" hidden>我讲完了</button>
+      <button id="votePass" class="btn ghost" hidden>弃票</button>
+    </div>
+    <div class="daynote" id="dayNote"></div>
+  </section>
+
+  <section class="ask" id="askPanel" hidden>
+    <div class="askhead">
+      <span id="askLabel">轮到你</span>
+      <span class="askleft" id="askLeft"></span>
+    </div>
+    <div class="asknote" id="askNote" hidden></div>
+    <div class="askgrid" id="askGrid"></div>
+    <div class="askrow">
+      <button id="askOk" class="btn" hidden>确定</button>
+      <button id="askPass" class="btn ghost" hidden>放弃</button>
+    </div>
+  </section>
+
+  <section class="board" id="boardPanel" hidden>
+    <div class="boardrow"><span>已出局</span><b id="deadList">—</b></div>
+    <div class="winline" id="winLine" hidden></div>
+  </section>
+
+  <section class="timeline" id="timelinePanel" hidden>
+    <div class="tlhead">
+      <span>对局进程</span>
+      <span class="pill">公开 · 所有人都看得见</span>
+    </div>
+    <div class="tlbody" id="timelineBody"></div>
+  </section>
+
+  <section class="myops" id="opsPanel" hidden>
+    <div class="opshead">
+      <span>我的操作</span>
+      <span class="pill" id="opsHint">私密 · 只有你看得见</span>
+    </div>
+    <div class="opsbody" id="opsBody"></div>
+  </section>
+
+  <section class="review" id="reviewPanel" hidden>
+    <div class="reviewhead">
+      <span>复盘</span>
+      <span class="pill">本局结束，身份公开</span>
+    </div>
+    <div class="reviewbody" id="reviewBody"></div>
+  </section>
+
+  <button id="leaveBtn" class="btn ghost">换个座位</button>
+</main>
+
+<div class="guide" id="guideMask" hidden>
+  <div class="guidebox" role="dialog" aria-modal="true" aria-labelledby="guideName">
+    <div class="guidescroll">
+      <div class="guidehead">
+        <b id="guideName">—</b>
+        <span class="camp" id="guideCamp">—</span>
+      </div>
+      <div class="guidemeta" id="guideMeta"></div>
+      <div class="guidedesc" id="guideDesc"></div>
+      <div class="guidemt" id="guideEmpty" hidden>这个身份没有主动技能，靠发言和投票。</div>
+      <div class="guideskills" id="guideSkills"></div>
+    </div>
+    <button class="btn ghost guideclose" id="guideClose" type="button">关闭</button>
+  </div>
+</div>
+
+<script src="./peerjs.min.js"></script>
+<script src="./bridge.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

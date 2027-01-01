@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d11">
+<title>狼人杀 · 主机</title>
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./table.css">
+</head>
+<body data-page="host">
+
+<header class="bar">
+  <a class="brand" href="./" aria-label="返回首页"><img src="./mark.svg" alt=""><span>Wolfassign</span></a>
+  <div class="phase roomtag">房间<b id="code">····</b></div>
+  <div class="pausebar" id="pauseBar" hidden>
+    <span id="pauseText">—</span>
+    <button id="pauseBtn" class="btn tiny">暂停</button>
+  </div>
+  <div class="net wait" id="net">连接中</div>
+</header>
+<div id="connection" role="status"><span id="statusText">正在连接…</span> <a href="./">返回首页</a></div>
+
+<main id="hostBody" hidden>
+  <div class="hostintro"><h1>主持房间</h1><p>请保持本页在前台，刷新或关闭会解散房间。</p></div>
+  <section class="hostclock" id="hostClock" data-key="wait">
+    <div class="hc-top">
+      <span class="hc-kicker">现在进行</span>
+      <span class="hc-pause" id="hcPause" hidden>已暂停 · 时间冻结</span>
+    </div>
+    <div class="hc-label" id="hcLabel">等待开局</div>
+    <div class="hc-time" id="hcTime">--:--</div>
+    <div class="hc-detail" id="hcDetail">开局后这里显示当前阶段和剩余时间</div>
+  </section>
+
+  <div class="opscard">
+    <div class="cardtitle">
+      <span>这一局的身份</span>
+      <span class="pill" id="readyPill">—</span>
+    </div>
+
+    <div class="dealmodes" id="dealModes">
+      <button id="dealClaim" class="dealopt" type="button" data-mode="claim">
+        <b>线下抽牌</b>
+        <span>每人把抽到的实体牌身份填进手机</span>
+      </button>
+      <button id="dealRandom" class="dealopt" type="button" data-mode="random">
+        <b>系统随机发牌</b>
+        <span>按下面的配比随机分给每个座位</span>
+      </button>
+    </div>
+
+    <label for="boardSelect" class="label">预设板子</label>
+    <select id="boardSelect"></select>
+    <details id="customRoles"><summary>调整角色与人数</summary><div class="complist" id="compRows"></div></details>
+
+    <div class="comptotal">
+      <span>合计</span>
+      <b id="compTotal">0</b>
+      <span>人</span>
+      <span class="compsub" id="compSummary"></span>
+    </div>
+
+    <div class="err" id="hostErr"></div>
+
+    <div class="timers">
+      <label>发言 <input id="speechSecs" type="number" min="10" max="600" step="5" inputmode="numeric"> 秒</label>
+      <label>投票 <input id="voteSecs" type="number" min="10" max="600" step="5" inputmode="numeric"> 秒</label>
+      <button id="saveTimers" class="btn ghost tiny">保存</button>
+    </div>
+    <div class="warn">发言和投票的时长开局后就锁定了；想改就等这局打完再改。</div>
+
+    <div class="startrow">
+      <button id="startBtn" class="btn" disabled>开局</button>
+      <button id="resetBtn" class="btn ghost" hidden>重置本局</button>
+    </div>
+
+    <div class="warn">发牌方式开局时锁定。线下抽牌：玩家自己填；系统随机：程序按上面的配比发牌，身份只发给本人。</div>
+  </div>
+
+  <div class="flowcard" id="flowCard" hidden>
+    <div class="cardtitle">
+      <span>推进</span>
+      <span class="pill" id="flowPhase">—</span>
+    </div>
+    <div class="turn" id="turnText">—</div>
+    <div class="deadrow"><span>已出局</span><b id="hostDead">—</b></div>
+    <div class="winline" id="hostWin" hidden></div>
+
+    <div class="dayops" id="dayOps" hidden>
+      <div class="dayturn" id="dayTurn">—</div>
+      <div class="tally" id="tallyList"></div>
+      <div class="opsrow">
+        <button id="dayNext" class="btn" hidden>下一位</button>
+        <button id="daySkipSpeech" class="btn ghost" hidden>结束发言，开始投票</button>
+        <button id="dayCloseVote" class="btn" hidden>截止投票</button>
+        <button id="dayRevote" class="btn" hidden>再投一轮</button>
+        <button id="dayNoExile" class="btn ghost" hidden>今天不放逐</button>
+        <button id="daySkipLW" class="btn ghost" hidden>跳过遗言</button>
+
+        <button id="daySheriffClose" class="btn" hidden>结束报名</button>
+        <button id="daySheriffNext" class="btn" hidden>下一位</button>
+        <button id="daySheriffSkip" class="btn ghost" hidden>结束警上发言，开始投票</button>
+        <button id="daySheriffCloseVote" class="btn" hidden>截止投票</button>
+        <button id="daySheriffRevote" class="btn" hidden>警长再投一轮</button>
+        <button id="daySheriffNone" class="btn ghost" hidden>这一局不要警长</button>
+
+        <button id="dayPkNext" class="btn" hidden>下一位</button>
+        <button id="dayPkSkip" class="btn ghost" hidden>结束 PK 发言，开始投票</button>
+        <button id="dayPkClose" class="btn" hidden>截止 PK 投票</button>
+
+        <button id="dayBadgeDestroy" class="btn ghost" hidden>撕掉警徽</button>
+      </div>
+    </div>
+
+    <div class="autonight" id="autoNight" hidden>—</div>
+    <div class="opsrow">
+      <button id="nightBtn" class="btn" hidden>立刻开始这一夜</button>
+    </div>
+    <div class="hint">天亮后自动进"发言 → 投票 → 遗言"，走完自动天黑，不用点。也可以直接点座位手动放逐。</div>
+  </div>
+
+  <div class="hostgrid">
+    <div class="qrcard">
+      <h2>邀请玩家</h2><div id="roomNumber"></div>
+      <img id="qr" class="qr" alt="扫码加入">
+      <p>扫码或在首页输入房间号</p>
+      <button class="btn ghost" id="copyInvite" disabled>复制邀请链接</button>
+      <div class="url" id="url" hidden>—</div>
+    </div>
+
+    <div class="seatcard">
+      <div class="cardtitle">
+        <span>座位</span>
+        <span class="pill" id="onlineCount">在线 0 / 0</span>
+      </div>
+      <div class="seats" id="seatGrid"></div>
+      <div class="hint">开局前或本局结束后，点座位上的 × 可移除玩家。</div>
+    </div>
+  </div>
+
+  <div class="revealcard">
+    <div class="cardtitle">
+      <span>身份总表</span>
+      <span class="pill" id="revealPill">按住才能看</span>
+    </div>
+    <div class="revealrow">
+      <button id="revealBtn" class="btn ghost">按住查看</button>
+      <select id="revealSecs" class="sel">
+        <option value="5">看 5 秒</option>
+        <option value="10" selected>看 10 秒</option>
+        <option value="20">看 20 秒</option>
+        <option value="30">看 30 秒</option>
+      </select>
+    </div>
+    <div class="hint">按住 0.9 秒才显示，到时间自动收回；点一下屏幕可以马上收起。</div>
+  </div>
+
+  <section class="timeline" id="timelinePanel" hidden>
+    <div class="tlhead">
+      <span>对局进程</span>
+      <span class="pill">公开 · 所有人都看得见</span>
+    </div>
+    <div class="tlbody" id="timelineBody"></div>
+  </section>
+
+  <section class="timeline hostlog" id="hostLogPanel" hidden>
+    <div class="tlhead">
+      <span>操作过程记录</span>
+      <span class="pill">仅主机 · 局中实时</span>
+    </div>
+    <div class="tlbody" id="hostLogBody"></div>
+  </section>
+
+  <section class="review" id="reviewPanel" hidden>
+    <div class="cardtitle">
+      <span>复盘</span>
+      <span class="pill">本局结束</span>
+    </div>
+    <div class="reviewbody" id="reviewBody"></div>
+    <a class="reviewfile" id="reviewMD" hidden>下载复盘记录（Markdown）</a>
+    <a class="reviewfile" id="reviewFile" hidden>下载复盘数据（JSON）</a>
+  </section>
+</main>
+
+<div class="revealmask" id="revealMask" hidden>
+  <div class="revealbox">
+    <div class="revealhead">
+      <span>身份总表</span>
+      <b id="revealLeft">10</b>
+    </div>
+    <div class="reveallist" id="revealList"></div>
+  </div>
+</div>
+
+<script src="./peerjs.min.js"></script>
+<script src="./wasm_exec.js"></script>
+<script src="./bridge.js"></script>
+<script src="./audio.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
